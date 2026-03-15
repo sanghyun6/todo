@@ -83,6 +83,12 @@ export default function Home() {
 
         <DndContext onDragEnd={handleDragEnd} sensors={sensors}>
           <div className="grid gap-6">
+            <Section id="past" title="Past">
+              {past.map((task) => (
+                <TaskCard key={task.id} task={task} />
+              ))}
+            </Section>
+
             <Section id="today" title="Today">
               <AddTaskInput onAdd={addTask} />
               {today.map((task) => (
@@ -92,12 +98,6 @@ export default function Home() {
 
             <Section id="future" title="Future">
               {future.map((task) => (
-                <TaskCard key={task.id} task={task} />
-              ))}
-            </Section>
-
-            <Section id="past" title="Past">
-              {past.map((task) => (
                 <TaskCard key={task.id} task={task} />
               ))}
             </Section>
